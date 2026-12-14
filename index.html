@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NOVA — Solusi Digital untuk Bisnis</title>
+  <meta name="description" content="Nova membantu bisnis tumbuh melalui strategi digital, desain, dan teknologi yang lebih cerdas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --bg:#07080b; --surface:rgba(255,255,255,.055); --line:rgba(255,255,255,.14); --white:#f7f7f5; --muted:#a6a8ae; --lime:#c7f36b; --violet:#a69db9; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; background:var(--bg); color:var(--white); font-family:Manrope, sans-serif; overflow-x:hidden; }
+    body:before { content:""; position:fixed; inset:0; pointer-events:none; opacity:.23; background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px); background-size:72px 72px; mask-image:linear-gradient(to bottom,black,transparent 75%); }
+    canvas { position:fixed; inset:0; width:100%; height:100%; opacity:.82; pointer-events:none; }
+    .wrap { position:relative; z-index:1; width:min(1180px,calc(100% - 48px)); margin:auto; }
+    nav { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.1); }
+    .brand { display:flex; gap:11px; align-items:center; font-size:16px; font-weight:800; letter-spacing:.12em; }
+    .brand-mark { width:24px; height:24px; border:1px solid var(--lime); border-radius:50%; position:relative; }
+    .brand-mark:after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:var(--lime); top:7px; left:7px; box-shadow:0 0 18px var(--lime); }
+    .nav-links { display:flex; gap:34px; color:var(--muted); font-size:13px; }
+    a { color:inherit; text-decoration:none; transition:.25s ease; } .nav-links a:hover { color:var(--white); }
+    .nav-cta { border:1px solid var(--line); border-radius:999px; padding:11px 17px; font-size:13px; }
+    .nav-cta:hover { background:var(--white); color:#08090b; }
+    .hero { min-height:710px; display:flex; align-items:center; position:relative; }
+    .hero-copy { max-width:760px; padding:100px 0 128px; }
+    .eyebrow { display:flex; align-items:center; gap:10px; color:var(--lime); font-family:'DM Mono',monospace; font-size:11px; letter-spacing:.1em; text-transform:uppercase; margin-bottom:28px; }
+    .eyebrow i { display:block; width:7px; height:7px; border-radius:50%; background:var(--lime); box-shadow:0 0 14px var(--lime); }
+    h1 { font-size:clamp(54px,8.1vw,104px); line-height:.96; font-weight:500; letter-spacing:-.075em; margin:0; max-width:850px; }
+    h1 em { font-style:normal; color:var(--muted); }
+    .hero-desc { color:var(--muted); font-size:16px; line-height:1.75; max-width:470px; margin:34px 0; }
+    .actions { display:flex; gap:13px; align-items:center; }
+    .button { display:inline-flex; align-items:center; justify-content:center; gap:11px; border-radius:999px; padding:15px 21px; font-size:13px; font-weight:700; transition:.25s ease; }
+    .button.primary { color:#090b08; background:var(--white); } .button.primary:hover { background:var(--lime); transform:translateY(-2px); }
+    .button.secondary { border:1px solid var(--line); color:var(--white); } .button.secondary:hover { border-color:var(--white); }
+    .arrow { font-size:17px; line-height:0; }
+    .hero-orbit { position:absolute; right:-30px; bottom:90px; width:310px; height:310px; border:1px solid rgba(199,243,107,.18); border-radius:50%; transform:rotate(-25deg); }
+    .hero-orbit:before,.hero-orbit:after { content:""; position:absolute; inset:35px -28px; border:1px solid rgba(166,157,185,.24); border-radius:50%; transform:rotate(55deg); }
+    .hero-orbit:after { inset:90px -50px; transform:rotate(-45deg); border-color:rgba(255,255,255,.13); }
+    .orb-dot { position:absolute; top:12px; right:64px; width:9px; height:9px; border-radius:50%; background:var(--lime); box-shadow:0 0 25px 5px rgba(199,243,107,.45); }
+    .ticker { border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:17px 0; display:flex; justify-content:space-between; color:var(--muted); font-family:'DM Mono',monospace; font-size:10px; text-transform:uppercase; letter-spacing:.08em; }
+    .ticker span { display:flex; align-items:center; gap:10px; } .ticker b { color:var(--lime); font-weight:400; }
+    section { padding:120px 0; } .section-label { color:var(--muted); font-family:'DM Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:.1em; margin-bottom:42px; }
+    .section-heading { display:flex; justify-content:space-between; gap:40px; margin-bottom:55px; } h2 { font-size:clamp(34px,5vw,60px); letter-spacing:-.06em; line-height:1; font-weight:500; margin:0; max-width:610px; } .section-intro { color:var(--muted); line-height:1.7; max-width:300px; font-size:14px; }
+    .cards { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; } .card { min-height:300px; padding:27px; border:1px solid var(--line); background:linear-gradient(145deg,rgba(255,255,255,.08),rgba(255,255,255,.018)); transition:.3s ease; } .card:hover { transform:translateY(-6px); border-color:rgba(199,243,107,.6); background:rgba(199,243,107,.06); }
+    .card-num { color:var(--lime); font-family:'DM Mono',monospace; font-size:11px; } .card-icon { font-size:27px; margin:63px 0 22px; } .card h3 { font-size:20px; font-weight:600; margin:0 0 10px; letter-spacing:-.04em; } .card p { color:var(--muted); font-size:13px; line-height:1.65; margin:0; }
+    .manifesto { border:1px solid var(--line); background:linear-gradient(110deg,rgba(199,243,107,.14),rgba(255,255,255,.025) 55%); padding:70px; position:relative; overflow:hidden; } .manifesto:after { content:"✦"; color:var(--lime); font-size:180px; opacity:.25; position:absolute; right:55px; top:10px; } .manifesto h2 { max-width:700px; position:relative; z-index:1; } .manifesto p { color:var(--muted); max-width:390px; line-height:1.7; font-size:14px; position:relative; z-index:1; margin:28px 0 0; }
+    footer { border-top:1px solid var(--line); padding:28px 0 35px; color:var(--muted); display:flex; justify-content:space-between; font-size:12px; } footer strong { color:var(--white); }
+    @media(max-width:720px) { .wrap{width:min(100% - 32px,1180px)} nav{height:72px}.nav-links{display:none}.hero{min-height:680px}.hero-copy{padding:75px 0}.hero-orbit{opacity:.5;right:-145px;bottom:80px}.ticker{gap:18px;flex-wrap:wrap}.ticker span:nth-child(3){display:none}section{padding:82px 0}.section-heading{display:block}.section-intro{margin-top:22px}.cards{grid-template-columns:1fr}.card{min-height:250px}.card-icon{margin-top:48px}.manifesto{padding:36px 26px}.manifesto:after{right:-25px;top:50px;font-size:130px}footer{gap:15px;flex-direction:column} }
+  </style>
+</head>
+<body>
+  <canvas id="webgl-bg"></canvas>
+  <div class="wrap">
+    <nav>
+      <a class="brand" href="#top"><span class="brand-mark"></span>NOVA</a>
+      <div class="nav-links"><a href="#layanan">Layanan</a><a href="#cara-kerja">Cara kerja</a><a href="#tentang">Tentang kami</a></div>
+      <a class="nav-cta" href="mailto:hello@nova.digital">Mulai ngobrol <span class="arrow">↗</span></a>
+    </nav>
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><i></i> Partner digital untuk bisnis masa depan</div>
+          <h1>Bangun bisnis.<br><em>Bergerak lebih jauh.</em></h1>
+          <p class="hero-desc">Kami membantu bisnis tumbuh lewat strategi, desain, dan teknologi yang bekerja lebih cerdas — bukan sekadar terlihat bagus.</p>
+          <div class="actions"><a class="button primary" href="#layanan">Jelajahi layanan <span class="arrow">↗</span></a><a class="button secondary" href="#tentang">Kenali Nova</a></div>
+        </div>
+        <div class="hero-orbit"><span class="orb-dot"></span></div>
+      </section>
+      <div class="ticker"><span><b>✦</b> Strategic thinking</span><span><b>✦</b> Human-centered design</span><span><b>✦</b> Digital technology</span><span>01 / 03</span></div>
+      <section id="layanan"><div class="section-label">01 — Yang kami kerjakan</div><div class="section-heading"><h2>Ide besar perlu sistem yang tepat.</h2><p class="section-intro">Dari titik pertama hingga hasil nyata, kami hadir sebagai partner yang memahami bisnis Anda.</p></div><div class="cards"><article class="card"><div class="card-num">01 / 03</div><div class="card-icon">◌</div><h3>Strategi digital</h3><p>Temukan arah yang lebih jelas, peluang baru, dan langkah yang bisa diukur.</p></article><article class="card"><div class="card-num">02 / 03</div><div class="card-icon">◇</div><h3>Brand &amp; design</h3><p>Bangun identitas yang relevan, berkarakter, dan mudah diingat pelanggan.</p></article><article class="card"><div class="card-num">03 / 03</div><div class="card-icon">⌁</div><h3>Produk digital</h3><p>Ubah ide menjadi pengalaman digital yang cepat, sederhana, dan berdampak.</p></article></div></section>
+      <section id="cara-kerja"><div class="manifesto"><div class="section-label">02 — Cara kami berpikir</div><h2>Kami tidak hanya membuat sesuatu. Kami membuatnya berarti.</h2><p>Setiap keputusan dimulai dari pemahaman yang dalam. Tentang bisnis, manusia, dan kemungkinan yang belum terlihat.</p></div></section>
+      <section id="tentang"><div class="section-label">03 — Mulai dari sini</div><div class="section-heading"><h2>Siap membawa bisnis ke level berikutnya?</h2><div><p class="section-intro">Ceritakan tantangan Anda. Kami akan membantu menemukan langkah terbaik.</p><a class="button primary" href="mailto:hello@nova.digital">Hubungi kami <span class="arrow">↗</span></a></div></div></section>
+    </main>
+    <footer><span>© 2024 <strong>NOVA DIGITAL</strong></span><span>Jakarta — Indonesia</span><span>Instagram &nbsp; LinkedIn</span></footer>
+  </div>
+  <script>
+    const canvas = document.getElementById('webgl-bg'), ctx = canvas.getContext('2d'); let w, h, dots=[];
+    function resize(){w=canvas.width=innerWidth*devicePixelRatio;h=canvas.height=innerHeight*devicePixelRatio;canvas.style.width=innerWidth+'px';canvas.style.height=innerHeight+'px';dots=Array.from({length:85},()=>({x:Math.random()*w,y:Math.random()*h,v:Math.random()*.25+.04,r:Math.random()*1.3+.2}));} resize(); addEventListener('resize',resize);
+    function draw(t){ctx.clearRect(0,0,w,h);ctx.strokeStyle='rgba(199,243,107,.07)';ctx.lineWidth=devicePixelRatio; for(let y=-h;y<h*2;y+=100*devicePixelRatio){ctx.beginPath();ctx.moveTo(0,y+Math.sin(t/3000)*8);ctx.lineTo(w,y+w*.34);ctx.stroke()} dots.forEach(d=>{d.y-=d.v*devicePixelRatio;if(d.y<0)d.y=h;ctx.fillStyle='rgba(199,243,107,.45)';ctx.beginPath();ctx.arc(d.x,d.y,d.r*devicePixelRatio,0,Math.PI*2);ctx.fill()});requestAnimationFrame(draw)} requestAnimationFrame(draw);
+  </script>
+</body>
+</html>
