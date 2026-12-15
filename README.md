@@ -33,8 +33,7 @@ app/
   page.tsx      # halaman utama + animasi canvas
   globals.css   # styling global
   icon.png      # favicon dari logo Qubix
-public/
-  logo-icon.png # logo brand untuk navbar
+  logo.jpeg     # logo brand lengkap (navbar, tanpa crop)
 design.md       # referensi sistem desain
 ```
 

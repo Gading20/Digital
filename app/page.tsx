@@ -2,7 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import Image from "next/image";
-import logoIcon from "../public/logo-icon.png";
+import logo from "./logo.jpeg";
 
 const services = [
   ["01 / 04", "◌", "Website & Web App", "Website profesional dan aplikasi web yang cepat, aman, dan mudah dikembangkan."],
@@ -52,7 +52,7 @@ function GridCanvas() {
 
 export default function Home() {
   return <><GridCanvas /><div className="wrap">
-    <nav><a className="brand" href="#top"><Image className="brand-logo" src={logoIcon} alt="Logo Qubix Technologies" width={40} height={40} priority /><span className="brand-text"><strong>QUBIX</strong><small>TECHNOLOGIES</small></span></a><div className="nav-links"><a href="#layanan">Layanan</a><a href="#cara-kerja">Cara kerja</a><a href="#tentang">Tentang kami</a></div><a className="nav-cta" href={WA} target="_blank" rel="noopener noreferrer">Mulai ngobrol ↗</a></nav>
+    <nav><a className="brand" href="#top"><Image className="brand-logo" src={logo} alt="Qubix Technologies" width={64} height={64} priority /></a><div className="nav-links"><a href="#layanan">Layanan</a><a href="#cara-kerja">Cara kerja</a><a href="#tentang">Tentang kami</a></div><a className="nav-cta" href={WA} target="_blank" rel="noopener noreferrer">Mulai ngobrol ↗</a></nav>
     <main id="top"><section className="hero"><div className="hero-copy"><div className="eyebrow"><i /> PARTNER DIGITAL UNTUK BISNIS MASA DEPAN</div><h1>Bangun bisnis.<br /><em>Bergerak lebih jauh.</em></h1><p className="hero-desc">Kami membantu bisnis tumbuh lewat strategi, desain, dan teknologi yang bekerja lebih cerdas — bukan sekadar terlihat bagus.</p><div className="actions"><a className="button primary" href="#layanan">Jelajahi layanan ↗</a><a className="button secondary" href="#tentang">Kenali Nova</a></div></div><div className="hero-orbit"><span className="orb-dot" /></div></section>
       <div className="ticker"><span><b>✦</b> Strategic thinking</span><span><b>✦</b> Human-centered design</span><span><b>✦</b> Digital technology</span><span>01 / 03</span></div>
       <section id="layanan"><div className="section-label">01 — Yang kami kerjakan</div><div className="section-heading"><h2>Ide besar perlu sistem yang tepat.</h2><p className="section-intro">Dari titik pertama hingga hasil nyata, kami hadir sebagai partner yang memahami bisnis Anda.</p></div><div className="cards">{services.map(([num, icon, title, text]) => <article className="card" key={num}><div className="card-num">{num}</div><div className="card-icon">{icon}</div><h3>{title}</h3><p>{text}</p></article>)}</div></section>
