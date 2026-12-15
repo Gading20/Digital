@@ -6,9 +6,11 @@ body::before { content:""; position:fixed; inset:0; pointer-events:none; opacity
 canvas.webgl { position:fixed; inset:0; width:100%; height:100%; opacity:.82; pointer-events:none; }
 .wrap { position:relative; z-index:1; width:min(1180px,calc(100% - 48px)); margin:auto; }
 nav { height:88px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,.1); }
-.brand { display:flex; gap:11px; align-items:center; font-size:16px; font-weight:800; letter-spacing:.12em; color:var(--white); text-decoration:none; }
-.brand-mark { width:24px; height:24px; border:1px solid var(--lime); border-radius:50%; position:relative; display:block; }
-.brand-mark::after { content:""; position:absolute; width:7px; height:7px; border-radius:50%; background:var(--lime); top:7px; left:7px; box-shadow:0 0 18px var(--lime); }
+.brand { display:flex; gap:11px; align-items:center; color:var(--white); text-decoration:none; }
+.brand-logo { width:40px; height:40px; border-radius:10px; object-fit:cover; display:block; box-shadow:0 0 22px rgba(199,243,107,.18); }
+.brand-text { display:flex; flex-direction:column; line-height:1; gap:4px; }
+.brand-text strong { font-size:15px; font-weight:800; letter-spacing:.1em; }
+.brand-text small { font-size:7.5px; font-weight:700; letter-spacing:.3em; color:var(--muted); }
 .nav-links { display:flex; gap:34px; color:var(--muted); font-size:13px; }
 .nav-links a:hover { color:var(--white); }
 .nav-links a { text-decoration:none; transition:.25s ease; }

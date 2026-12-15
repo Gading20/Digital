@@ -1,4 +1,4 @@
-# NOVA — Digital Service Website
+# ZUNVEXA TECHNOLOGIES — Digital Service Website
 
 Website layanan digital untuk bisnis: pembuatan website, aplikasi mobile, software desktop, dan brand design.
 
@@ -32,6 +32,9 @@ app/
   layout.tsx    # root layout, font, metadata
   page.tsx      # halaman utama + animasi canvas
   globals.css   # styling global
+  icon.png      # favicon dari logo Zunvexa
+public/
+  logo-icon.png # logo brand untuk navbar
 design.md       # referensi sistem desain
 ```
 
