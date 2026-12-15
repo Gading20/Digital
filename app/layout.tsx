@@ -6,8 +6,8 @@ const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope" });
 const dmMono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono" });
 
 export const metadata: Metadata = {
-  title: "ZUNVEXA TECHNOLOGIES — Solusi Digital untuk Bisnis",
-  description: "Zunvexa Technologies membantu bisnis tumbuh melalui strategi digital, desain, dan teknologi yang lebih cerdas.",
+  title: "QUBIX TECHNOLOGIES — Solusi Digital untuk Bisnis",
+  description: "Qubix Technologies membantu bisnis tumbuh melalui strategi digital, desain, dan teknologi yang lebih cerdas.",
 };
 
 export const viewport: Viewport = { width: "device-width", initialScale: 1 };
