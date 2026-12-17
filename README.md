@@ -1,10 +1,10 @@
 # QUBIX TECHNOLOGIES — Digital Service Website
 
-Website layanan digital untuk bisnis: pembuatan website, aplikasi mobile, software desktop, dan brand design.
+Website layanan digital untuk bisnis: pembuatan website, aplikasi mobile, software desktop, otomasi n8n, dan brand design.
 
 ## Stack
 
-- Next.js 15 (App Router)
+- Next.js 15 (App Router, static export)
 - React 19
 - TypeScript
 - CSS (custom properties, tanpa framework CSS)
@@ -25,18 +25,52 @@ npm run build
 npm start
 ```
 
+Build produksi memakai folder `.next`, sedangkan `npm run dev` memakai `.next-dev`, sehingga keduanya tidak saling menimpa.
+
+## Deploy (GitHub Pages)
+
+```powershell
+npm run build
+New-Item -ItemType File -Force out\.nojekyll
+cd out
+git init
+git add -A
+git commit -m "deploy: update"
+git branch -M gh-pages
+git remote add origin https://github.com/Gading20/Digital.git
+git push -f origin gh-pages
+```
+
+Situs live: https://gading20.github.io/Digital/
+
 ## Struktur
 
 ```
 app/
-  layout.tsx    # root layout, font, metadata
-  page.tsx      # halaman utama + animasi canvas
-  globals.css   # styling global
-  icon.png      # favicon dari logo Qubix
-  logo.jpeg     # logo brand lengkap (navbar, tanpa crop)
-design.md       # referensi sistem desain
+  layout.tsx           # root layout, font, metadata, header/footer, JSON-LD
+  page.tsx             # beranda
+  layanan/             # daftar layanan + [slug] detail
+  portofolio/          # daftar proyek + [slug] studi kasus
+  paket/               # paket harga
+  tentang/             # tentang perusahaan
+  kontak/              # form kontak ke WhatsApp
+  sitemap.ts           # sitemap.xml
+  robots.ts            # robots.txt
+  globals.css          # styling global
+  icon.png             # favicon
+  logo.jpeg            # logo brand lengkap (tanpa crop)
+components/            # header, footer, canvas, form, tombol WhatsApp
+lib/site.ts            # data layanan, paket, portofolio, FAQ, testimoni
+design.md              # referensi sistem desain
 ```
+
+## Konten yang perlu diganti dengan data asli
+
+- `lib/site.ts` → `testimonials`: nama dan pernyataan klien saat ini adalah contoh.
+- `lib/site.ts` → `packages`: rentang harga adalah titik awal, sesuaikan dengan tarif Anda.
+- `lib/site.ts` → `projects`: studi kasus adalah contoh format. Ganti dengan proyek nyata.
+- `lib/site.ts` → `site.waNumber`: nomor WhatsApp aktif.
 
 ## Kontak
 
-WhatsApp: 087710341232
+WhatsApp: 0877 1034 1232
