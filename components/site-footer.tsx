@@ -34,7 +34,6 @@ export default function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 {site.name}</span>
-        <span>Dibangun dengan Next.js</span>
       </div>
     </footer>
   );
