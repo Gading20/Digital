@@ -5,6 +5,7 @@ const repo = "Digital";
 
 const nextConfig: NextConfig = {
   output: "export",
+  distDir: isProd ? ".next" : ".next-dev",
   trailingSlash: true,
   basePath: isProd ? `/${repo}` : "",
   images: { unoptimized: true },
