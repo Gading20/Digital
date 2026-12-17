@@ -68,6 +68,7 @@ design.md              # referensi sistem desain
 
 - `lib/site.ts` → `testimonials`: nama dan pernyataan klien saat ini adalah contoh.
 - `lib/site.ts` → `packages`: rentang harga adalah titik awal, sesuaikan dengan tarif Anda.
+- `lib/site.ts` → `studentPackages`: harga khusus mahasiswa dan organisasi kampus, sesuaikan bila perlu.
 - `lib/site.ts` → `projects`: studi kasus adalah contoh format. Ganti dengan proyek nyata.
 - `lib/site.ts` → `site.waNumber`: nomor WhatsApp aktif.
 

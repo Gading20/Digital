@@ -178,6 +178,8 @@ section { padding:120px 0; }
 .package-note { color:var(--muted); font-size:13px; line-height:1.6; margin:0 0 22px; }
 .package-card .check-list { margin-bottom:28px; }
 .package-card .button { margin-top:auto; }
+.package-meta { color:var(--lime); font-family:var(--font-mono),monospace; font-size:11px; text-transform:uppercase; letter-spacing:.08em; margin:0 0 16px; }
+.package-disclaimer { color:var(--muted); font-size:12px; line-height:1.7; margin:22px 0 0; max-width:760px; }
 
 /* About */
 .value-list { display:flex; flex-direction:column; }

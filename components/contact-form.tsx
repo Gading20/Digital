@@ -4,7 +4,8 @@ import { useState } from "react";
 import { services, waLink } from "../lib/site";
 
 const budgets = [
-  "Di bawah Rp 5 juta",
+  "Di bawah Rp 1 juta",
+  "Rp 1–5 juta",
   "Rp 5–15 juta",
   "Rp 15–50 juta",
   "Di atas Rp 50 juta",
@@ -46,6 +47,7 @@ export default function ContactForm() {
               {service.title}
             </option>
           ))}
+          <option value="Proyek mahasiswa / kampus">Proyek mahasiswa / kampus</option>
           <option value="Belum tahu / konsultasi">Belum tahu / konsultasi</option>
         </select>
       </div>

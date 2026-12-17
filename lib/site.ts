@@ -236,6 +236,57 @@ export const packages: Package[] = [
   },
 ];
 
+export type StudentPackage = {
+  name: string;
+  price: string;
+  note: string;
+  features: string[];
+  timeline: string;
+};
+
+export const studentPackages: StudentPackage[] = [
+  {
+    name: "Mahasiswa Starter",
+    price: "Mulai Rp 500.000",
+    note: "Cocok untuk portofolio, CV online, atau landing page tugas kuliah.",
+    features: [
+      "Landing page 1 halaman",
+      "Desain custom sesuai kepribadian Anda",
+      "Responsif di ponsel dan desktop",
+      "Deploy gratis ke GitHub Pages atau Vercel",
+      "1x revisi desain",
+    ],
+    timeline: "3–5 hari kerja",
+  },
+  {
+    name: "Tugas Akhir",
+    price: "Mulai Rp 1.500.000",
+    note: "Untuk skripsi atau tugas akhir yang membutuhkan aplikasi.",
+    features: [
+      "Sistem informasi sesuai kebutuhan penelitian",
+      "Login multi-role (admin, user, dst.)",
+      "Database dan CRUD lengkap",
+      "Dokumentasi teknis dasar dan cara menjalankan",
+      "Sesi bimbingan teknis untuk presentasi",
+      "2x revisi fitur",
+    ],
+    timeline: "7–14 hari kerja",
+  },
+  {
+    name: "Organisasi & Kampus",
+    price: "Mulai Rp 2.000.000",
+    note: "Untuk BEM, UKM, kepanitiaan, atau event kampus.",
+    features: [
+      "Website profil organisasi",
+      "Halaman kegiatan dan berita",
+      "Form pendaftaran anggota atau peserta",
+      "Integrasi WhatsApp untuk kontak",
+      "2x revisi desain",
+    ],
+    timeline: "7–14 hari kerja",
+  },
+];
+
 export type Project = {
   slug: string;
   title: string;
@@ -382,6 +433,10 @@ export const faq = [
   {
     q: "Siapa yang menyediakan domain dan hosting?",
     a: "Anda yang memiliki akun domain dan hosting agar kendali penuh ada di tangan Anda. Kami membantu proses pembelian, konfigurasi, dan deployment.",
+  },
+  {
+    q: "Apakah Qubix melayani mahasiswa dan organisasi kampus?",
+    a: "Ya. Ada paket khusus mahasiswa mulai Rp 500.000 untuk portofolio, tugas akhir, dan website organisasi kampus. Tunjukkan KTM saat konsultasi. Paket ini untuk penggunaan pribadi dan akademik, bukan proyek komersial.",
   },
   {
     q: "Apa itu n8n dan apakah bisnis saya butuh?",

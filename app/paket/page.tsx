@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../../components/page-hero";
-import { packages, waLink } from "../../lib/site";
+import { packages, studentPackages, waLink } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Paket",
   description:
-    "Paket pembuatan website dan aplikasi dari Qubix Technologies: Starter, Growth, dan Custom sesuai kebutuhan bisnis.",
+    "Paket pembuatan website dan aplikasi dari Qubix Technologies: Starter, Growth, Custom, serta paket khusus mahasiswa dan organisasi kampus.",
   alternates: { canonical: "/paket/" },
 };
 
@@ -53,6 +53,45 @@ export default function PackagesPage() {
             </article>
           ))}
         </div>
+      </section>
+
+      <section id="mahasiswa">
+        <div className="section-label">Khusus mahasiswa &amp; kampus</div>
+        <div className="section-heading">
+          <h2>Punya proyek kuliah atau organisasi? Ada harga khusus.</h2>
+          <p className="section-intro">
+            Kami percaya mahasiswa juga butuh website yang rapi untuk portofolio, tugas akhir, dan
+            kegiatan kampus. Tunjukkan KTM saat konsultasi untuk mendapatkan harga ini.
+          </p>
+        </div>
+        <div className="package-grid">
+          {studentPackages.map((pkg) => (
+            <article className="package-card" key={pkg.name}>
+              <h2>{pkg.name}</h2>
+              <p className="package-price">{pkg.price}</p>
+              <p className="package-note">{pkg.note}</p>
+              <ul className="check-list">
+                {pkg.features.map((feature) => (
+                  <li key={feature}>{feature}</li>
+                ))}
+              </ul>
+              <p className="package-meta">{pkg.timeline}</p>
+              <a
+                className="button secondary"
+                href={waLink(`Halo Qubix Technologies, saya mahasiswa dan tertarik dengan paket ${pkg.name}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Tanya paket ini ↗
+              </a>
+            </article>
+          ))}
+        </div>
+        <p className="package-disclaimer">
+          Paket mahasiswa berlaku untuk penggunaan pribadi, tugas akhir, dan organisasi kampus.
+          Untuk proyek komersial, gunakan paket bisnis di atas. Khusus tugas akhir, kami membantu
+          membangun aplikasinya — naskah dan isi skripsi tetap dikerjakan sendiri.
+        </p>
       </section>
 
       <section>
