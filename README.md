@@ -54,13 +54,19 @@ app/
   paket/               # paket harga
   tentang/             # tentang perusahaan
   kontak/              # form kontak ke WhatsApp
+  blog/                # daftar artikel + [slug] artikel SEO
+  privasi/             # kebijakan privasi
+  syarat/              # syarat & ketentuan
+  not-found.tsx        # halaman 404 custom
   sitemap.ts           # sitemap.xml
   robots.ts            # robots.txt
   globals.css          # styling global
   icon.png             # favicon
   logo.jpeg            # logo brand lengkap (tanpa crop)
 components/            # header, footer, canvas, form, tombol WhatsApp
-lib/site.ts            # data layanan, paket, portofolio, FAQ, testimoni
+lib/site.ts            # data layanan, paket, perawatan, n8n, portofolio, FAQ, testimoni
+lib/articles.ts        # konten artikel blog
+lib/estimator.ts       # harga dasar kalkulator estimasi biaya
 design.md              # referensi sistem desain
 ```
 
@@ -69,6 +75,9 @@ design.md              # referensi sistem desain
 - `lib/site.ts` → `testimonials`: nama dan pernyataan klien saat ini adalah contoh.
 - `lib/site.ts` → `packages`: rentang harga adalah titik awal, sesuaikan dengan tarif Anda.
 - `lib/site.ts` → `studentPackages`: harga khusus mahasiswa dan organisasi kampus, sesuaikan bila perlu.
+- `lib/site.ts` → `automationPackages` dan `carePlans`: harga paket n8n dan perawatan bulanan masih contoh.
+- `lib/estimator.ts`: harga dasar kalkulator estimasi, samakan dengan tarif final Anda.
+- `lib/articles.ts`: artikel contoh; ganti atau tambah sesuai pengalaman nyata.
 - `lib/site.ts` → `projects`: studi kasus adalah contoh format. Ganti dengan proyek nyata.
 - `lib/site.ts` → `site.waNumber`: nomor WhatsApp aktif.
 

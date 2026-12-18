@@ -1,10 +1,21 @@
 import type { MetadataRoute } from "next";
+import { articles } from "../lib/articles";
 import { SITE_URL, projects, services } from "../lib/site";
 
 export const dynamic = "force-static";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const staticPaths = ["", "layanan/", "portofolio/", "paket/", "tentang/", "kontak/"];
+  const staticPaths = [
+    "",
+    "layanan/",
+    "portofolio/",
+    "paket/",
+    "blog/",
+    "tentang/",
+    "kontak/",
+    "privasi/",
+    "syarat/",
+  ];
   const today = new Date();
 
   return [
@@ -23,6 +34,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...projects.map((project) => ({
       url: `${SITE_URL}/portofolio/${project.slug}/`,
       lastModified: today,
+      changeFrequency: "yearly" as const,
+      priority: 0.6,
+    })),
+    ...articles.map((article) => ({
+      url: `${SITE_URL}/blog/${article.slug}/`,
+      lastModified: new Date(article.date),
       changeFrequency: "yearly" as const,
       priority: 0.6,
     })),

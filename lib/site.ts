@@ -236,6 +236,77 @@ export const packages: Package[] = [
   },
 ];
 
+export const automationPackages: Package[] = [
+  {
+    name: "Satu Workflow",
+    price: "Rp 1.500.000",
+    note: "Satu alur otomasi untuk proses yang paling menyita waktu.",
+    best: false,
+    features: [
+      "Analisis satu proses bisnis",
+      "Integrasi 2–3 aplikasi (WhatsApp, Sheets, CRM, email)",
+      "Pengujian dan penanganan error dasar",
+      "Panduan operasional dan serah terima",
+      "Garansi perbaikan workflow 30 hari",
+    ],
+  },
+  {
+    name: "Paket 3 Workflow",
+    price: "Mulai Rp 4.000.000",
+    note: "Tiga alur yang saling terhubung untuk tim operasional.",
+    best: true,
+    features: [
+      "Tiga alur otomasi terhubung",
+      "Log eksekusi dan notifikasi kegagalan",
+      "Integrasi spreadsheet, CRM, dan pesan tim",
+      "Dokumentasi alur dan pelatihan singkat",
+      "Garansi perbaikan workflow 30 hari",
+    ],
+  },
+  {
+    name: "Otomasi Kustom",
+    price: "Sesuai lingkup",
+    note: "Untuk workflow kompleks, AI agent, atau API internal.",
+    best: false,
+    features: [
+      "Analisis proses menyeluruh",
+      "Integrasi API internal atau sistem lama",
+      "Workflow bercabang dan pemrosesan data",
+      "Monitoring dan maintenance",
+      "Dokumentasi lengkap",
+    ],
+  },
+];
+
+export const carePlans: Package[] = [
+  {
+    name: "Care Basic",
+    price: "Rp 350.000 / bulan",
+    note: "Untuk website yang sudah berjalan dan perlu dijaga.",
+    best: false,
+    features: [
+      "Backup mingguan",
+      "Update keamanan dan dependensi",
+      "Monitoring uptime",
+      "Perbaikan bug kecil",
+      "1x revisi konten per bulan",
+    ],
+  },
+  {
+    name: "Care Pro",
+    price: "Rp 750.000 / bulan",
+    note: "Untuk bisnis yang aktif memperbarui konten dan butuh respon cepat.",
+    best: true,
+    features: [
+      "Semua isi Care Basic",
+      "3x revisi konten per bulan",
+      "Laporan performa bulanan",
+      "Optimasi kecepatan berkala",
+      "Respon prioritas di bawah 4 jam kerja",
+    ],
+  },
+];
+
 export type StudentPackage = {
   name: string;
   price: string;
@@ -456,5 +527,6 @@ export const navLinks = [
   { href: "/layanan", label: "Layanan" },
   { href: "/portofolio", label: "Portofolio" },
   { href: "/paket", label: "Paket" },
+  { href: "/blog", label: "Blog" },
   { href: "/tentang", label: "Tentang" },
 ];

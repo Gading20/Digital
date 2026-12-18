@@ -14,6 +14,7 @@ const budgets = [
 
 export default function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [waUrl, setWaUrl] = useState("");
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -26,7 +27,9 @@ export default function ContactForm() {
       String(data.get("message") ?? "").trim(),
     ].join("\n");
 
-    window.open(waLink(message), "_blank", "noopener,noreferrer");
+    const url = waLink(message);
+    setWaUrl(url);
+    window.open(url, "_blank", "noopener,noreferrer");
     setSent(true);
   }
 
@@ -82,6 +85,11 @@ export default function ContactForm() {
           ? "WhatsApp terbuka di tab baru. Jika tidak terbuka, izinkan pop-up lalu coba lagi."
           : "Pesan akan diteruskan ke WhatsApp kami. Tidak ada data yang disimpan di situs ini."}
       </p>
+      {sent && waUrl ? (
+        <a className="form-fallback" href={waUrl} target="_blank" rel="noopener noreferrer">
+          Jika WhatsApp tidak terbuka otomatis, klik di sini ↗
+        </a>
+      ) : null}
     </form>
   );
 }

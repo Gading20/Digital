@@ -21,6 +21,7 @@ export default function SiteFooter() {
           <span className="footer-title">Perusahaan</span>
           <Link href="/portofolio">Portofolio</Link>
           <Link href="/paket">Paket</Link>
+          <Link href="/blog">Blog</Link>
           <Link href="/tentang">Tentang</Link>
           <Link href="/kontak">Kontak</Link>
         </div>
@@ -34,6 +35,10 @@ export default function SiteFooter() {
       </div>
       <div className="footer-bottom">
         <span>© 2026 {site.name}</span>
+        <span className="footer-legal">
+          <Link href="/privasi">Kebijakan Privasi</Link>
+          <Link href="/syarat">Syarat &amp; Ketentuan</Link>
+        </span>
       </div>
     </footer>
   );

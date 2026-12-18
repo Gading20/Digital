@@ -1,7 +1,36 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Estimator from "../../components/estimator";
 import PageHero from "../../components/page-hero";
-import { packages, studentPackages, waLink } from "../../lib/site";
+import { automationPackages, carePlans, packages, studentPackages, waLink } from "../../lib/site";
+
+function PackageCards({ items, showBadge = false }: { items: typeof packages; showBadge?: boolean }) {
+  return (
+    <div className="package-grid">
+      {items.map((pkg) => (
+        <article className={`package-card${showBadge && pkg.best ? " package-best" : ""}`} key={pkg.name}>
+          {showBadge && pkg.best ? <span className="package-badge">Paling populer</span> : null}
+          <h2>{pkg.name}</h2>
+          <p className="package-price">{pkg.price}</p>
+          <p className="package-note">{pkg.note}</p>
+          <ul className="check-list">
+            {pkg.features.map((feature) => (
+              <li key={feature}>{feature}</li>
+            ))}
+          </ul>
+          <a
+            className={`button ${showBadge && pkg.best ? "primary" : "secondary"}`}
+            href={waLink(`Halo Qubix Technologies, saya tertarik dengan ${pkg.name}.`)}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Tanya {pkg.name} ↗
+          </a>
+        </article>
+      ))}
+    </div>
+  );
+}
 
 export const metadata: Metadata = {
   title: "Paket",
@@ -30,29 +59,21 @@ export default function PackagesPage() {
       </PageHero>
 
       <section>
-        <div className="package-grid">
-          {packages.map((pkg) => (
-            <article className={`package-card${pkg.best ? " package-best" : ""}`} key={pkg.name}>
-              {pkg.best ? <span className="package-badge">Paling populer</span> : null}
-              <h2>{pkg.name}</h2>
-              <p className="package-price">{pkg.price}</p>
-              <p className="package-note">{pkg.note}</p>
-              <ul className="check-list">
-                {pkg.features.map((feature) => (
-                  <li key={feature}>{feature}</li>
-                ))}
-              </ul>
-              <a
-                className={`button ${pkg.best ? "primary" : "secondary"}`}
-                href={waLink(`Halo Qubix Technologies, saya tertarik dengan paket ${pkg.name}.`)}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Pilih {pkg.name} ↗
-              </a>
-            </article>
-          ))}
+        <PackageCards items={packages} showBadge />
+      </section>
+
+      <section id="estimasi">
+        <div className="section-heading">
+          <div>
+            <div className="section-label">Kalkulator estimasi</div>
+            <h2>Hitung gambaran biaya dalam 10 detik.</h2>
+          </div>
+          <p className="section-intro">
+            Pilih jenis proyek dan fitur tambahan. Angka yang muncul adalah perkiraan awal yang
+            bisa langsung Anda kirim ke WhatsApp kami.
+          </p>
         </div>
+        <Estimator />
       </section>
 
       <section id="mahasiswa">
@@ -91,6 +112,32 @@ export default function PackagesPage() {
           Paket mahasiswa berlaku untuk penggunaan pribadi, tugas akhir, dan organisasi kampus.
           Untuk proyek komersial, gunakan paket bisnis di atas. Khusus tugas akhir, kami membantu
           membangun aplikasinya — naskah dan isi skripsi tetap dikerjakan sendiri.
+        </p>
+      </section>
+
+      <section id="otomasi">
+        <div className="section-heading">
+          <h2>Otomasi n8n untuk proses yang menyita waktu.</h2>
+          <p className="section-intro">
+            Satu workflow dulu, lanjut setelah hasilnya terasa. Semua alur diserahkan beserta
+            panduan operasional.
+          </p>
+        </div>
+        <PackageCards items={automationPackages} showBadge />
+      </section>
+
+      <section id="perawatan">
+        <div className="section-heading">
+          <h2>Website sudah jadi? Jangan ditinggal.</h2>
+          <p className="section-intro">
+            Paket perawatan bulanan menjaga situs tetap aman, cepat, dan terbarui. Bisa dihentikan
+            kapan saja dengan pemberitahuan sebelum tagihan berikutnya.
+          </p>
+        </div>
+        <PackageCards items={carePlans} showBadge />
+        <p className="package-disclaimer">
+          Perawatan bersifat opsional. Klien tetap memegang kendali penuh atas akun dan kode
+          sumber, termasuk jika memilih mengelola sendiri.
         </p>
       </section>
 

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { articles } from "../lib/articles";
 import { faq, process, projects, services, site, testimonials } from "../lib/site";
 
 export default function Home() {
@@ -128,8 +129,37 @@ export default function Home() {
         </div>
       </section>
 
+      <section id="artikel">
+        <div className="section-label">05 — Artikel</div>
+        <div className="section-heading">
+          <h2>Bacaan singkat sebelum memulai proyek.</h2>
+          <p className="section-intro">
+            Panduan praktis tentang website, otomasi, dan biaya — ditulis untuk pemilik bisnis,
+            bukan untuk sesama programmer.
+          </p>
+        </div>
+        <div className="project-grid">
+          {articles.map((article) => (
+            <Link className="project-card" href={`/blog/${article.slug}`} key={article.slug}>
+              <div className="project-top">
+                <span>{article.category}</span>
+                <span>{article.readTime}</span>
+              </div>
+              <h3>{article.title}</h3>
+              <p>{article.description}</p>
+              <span className="card-more">Baca artikel ↗</span>
+            </Link>
+          ))}
+        </div>
+        <div className="center-action">
+          <Link className="button secondary" href="/blog">
+            Semua artikel
+          </Link>
+        </div>
+      </section>
+
       <section id="faq">
-        <div className="section-label">05 — Pertanyaan umum</div>
+        <div className="section-label">06 — Pertanyaan umum</div>
         <div className="section-heading">
           <h2>Hal yang biasanya ditanyakan sebelum mulai.</h2>
         </div>
@@ -144,7 +174,7 @@ export default function Home() {
       </section>
 
       <section id="tentang" className="cta-section">
-        <div className="section-label">06 — Mulai dari sini</div>
+        <div className="section-label">07 — Mulai dari sini</div>
         <div className="section-heading">
           <h2>Siap membawa bisnis ke level berikutnya?</h2>
           <div>
