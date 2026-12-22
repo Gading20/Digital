@@ -78,7 +78,8 @@ design.md              # referensi sistem desain
 - `lib/site.ts` → `automationPackages` dan `carePlans`: harga paket n8n dan perawatan bulanan masih contoh.
 - `lib/estimator.ts`: harga dasar kalkulator estimasi, samakan dengan tarif final Anda.
 - `lib/articles.ts`: artikel contoh; ganti atau tambah sesuai pengalaman nyata.
-- `lib/site.ts` → `projects`: studi kasus adalah contoh format. Ganti dengan proyek nyata.
+- `lib/site.ts` → `projects`: berisi 7 proyek nyata dari repo GitHub `Gading20` (Lancarwijaya Pool, Sistem Akademik SMK Nurul Ulum, Modul Ajar Digital, Website SMK Nurul Ulum, Jahitln, Absensi Siswa, Arnes Travel). Perbarui data di sini bila ada perubahan proyek.
+- `public/portofolio/`: gambar sampul proyek hasil optimasi dari aset repo masing-masing. Ganti bila ada screenshot terbaru.
 - `lib/site.ts` → `site.waNumber`: nomor WhatsApp aktif.
 
 ## Kontak

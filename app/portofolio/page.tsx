@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../../components/page-hero";
-import { projects } from "../../lib/site";
+import PortfolioGrid from "../../components/portfolio-grid";
 
 export const metadata: Metadata = {
   title: "Portofolio",
   description:
-    "Contoh studi kasus website, aplikasi mobile, software desktop, otomasi n8n, dan desain brand oleh Qubix Technologies.",
+    "Studi kasus nyata website, web app, dan aplikasi mobile untuk klien bisnis, sekolah, dan proyek mahasiswa oleh Qubix Technologies.",
   alternates: { canonical: "/portofolio/" },
 };
 
@@ -17,39 +17,42 @@ export default function PortfolioPage() {
         label="02 — Portofolio"
         title={
           <>
-            Masalah nyata,
+            Karya nyata,
             <br />
-            <em>solusi yang dipakai.</em>
+            <em>bukan sekadar janji.</em>
           </>
         }
-        desc="Kumpulan contoh pekerjaan beserta masalah, solusi, dan hasilnya. Setiap proyek dimulai dari pemahaman kebutuhan, bukan dari template."
+        desc="Tujuh proyek pilihan untuk klien bisnis, sekolah, dan proyek mahasiswa. Setiap kartu memuat tantangan, solusi, fitur utama, dan tautan repository."
       >
         <Link className="button primary" href="/kontak">
           Diskusikan proyek Anda ↗
         </Link>
+        <a
+          className="button secondary"
+          href="https://github.com/Gading20"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Lihat GitHub ↗
+        </a>
       </PageHero>
 
       <section>
-        <div className="project-grid project-grid-wide">
-          {projects.map((project) => (
-            <Link className="project-card" href={`/portofolio/${project.slug}`} key={project.slug}>
-              <div className="project-top">
-                <span>{project.category}</span>
-                <span>{project.year}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <div className="tag-row">
-                {project.tags.map((tag) => (
-                  <span className="tag tag-sm" key={tag}>
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <span className="card-more">Baca studi kasus ↗</span>
-            </Link>
-          ))}
+        <div className="fact-row porto-summary">
+          <div>
+            <span>Total proyek</span>
+            <strong>07 proyek</strong>
+          </div>
+          <div>
+            <span>Klien</span>
+            <strong>06 klien bisnis &amp; sekolah</strong>
+          </div>
+          <div>
+            <span>Proyek kampus</span>
+            <strong>01 proyek mahasiswa</strong>
+          </div>
         </div>
+        <PortfolioGrid />
       </section>
     </main>
   );

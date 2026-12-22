@@ -1,5 +1,8 @@
 export const SITE_URL = "https://gading20.github.io/Digital";
 
+export const asset = (path: string) =>
+  `${process.env.NODE_ENV === "production" ? "/Digital" : ""}${path}`;
+
 export const site = {
   name: "QUBIX TECHNOLOGIES",
   short: "QUBIX",
@@ -157,7 +160,7 @@ export const services: Service[] = [
   },
 ];
 
-export const process = [
+export const processSteps = [
   {
     step: "01",
     title: "Discovery",
@@ -361,99 +364,249 @@ export const studentPackages: StudentPackage[] = [
 export type Project = {
   slug: string;
   title: string;
-  category: string;
+  client: string;
+  category: "Website" | "Web App" | "Aplikasi Mobile";
+  segment: string;
   year: string;
   summary: string;
   challenge: string;
   solution: string;
   result: string;
+  features: string[];
   tags: string[];
+  repoUrl: string;
+  demoUrl?: string;
+  image?: string;
+  imageAlt?: string;
+  gallery?: { src: string; alt: string }[];
+  logo?: string;
+  accent?: [string, string];
+  coverStats?: string[];
+  mono?: string;
 };
 
 export const projects: Project[] = [
   {
-    slug: "portal-reservasi-klinik",
-    title: "Portal Reservasi Klinik",
-    category: "Website & Web App",
-    year: "2026",
-    summary: "Sistem reservasi online dengan jadwal dokter, pengingat otomatis, dan dashboard admin.",
-    challenge:
-      "Reservasi masih lewat telepon. Admin mencatat manual dan sering terjadi jadwal ganda.",
-    solution:
-      "Portal reservasi berbasis web dengan slot waktu terkunci, konfirmasi WhatsApp otomatis lewat n8n, dan dashboard untuk mengatur jadwal dokter.",
-    result:
-      "Pencatatan manual berkurang, jadwal ganda tidak lagi terjadi, dan pasien mendapat konfirmasi tanpa perlu ditelepon.",
-    tags: ["Next.js", "n8n", "WhatsApp API"],
-  },
-  {
-    slug: "kasir-multi-cabang",
-    title: "Aplikasi Kasir Multi-Cabang",
-    category: "Software Desktop",
-    year: "2025",
-    summary: "Aplikasi kasir desktop dengan sinkronisasi stok antar cabang dan laporan harian.",
-    challenge:
-      "Setiap cabang memakai file Excel sendiri. Stok sering selisih dan laporan pusat terlambat.",
-    solution:
-      "Aplikasi desktop dengan database terpusat, sinkronisasi stok, cetak struk, dan rekap otomatis yang dikirim ke pusat setiap tutup toko.",
-    result:
-      "Stok antar cabang konsisten dan laporan harian tersedia otomatis tanpa rekap manual.",
-    tags: ["Tauri", "PostgreSQL", "TypeScript"],
-  },
-  {
-    slug: "absensi-lapangan",
-    title: "Aplikasi Absensi Lapangan",
-    category: "Aplikasi Mobile",
-    year: "2025",
-    summary: "Absensi berbasis lokasi untuk tim lapangan dengan rekap otomatis ke spreadsheet.",
-    challenge:
-      "Tim lapangan tersebar di banyak titik. Absensi lewat chat sulit diverifikasi dan direkap.",
-    solution:
-      "Aplikasi mobile dengan validasi lokasi, foto kehadiran, dan pengiriman rekap otomatis ke Google Sheets melalui n8n.",
-    result:
-      "Rekap kehadiran tersedia setiap hari tanpa admin menyalin data secara manual.",
-    tags: ["React Native", "Expo", "n8n"],
-  },
-  {
-    slug: "otomasi-lead-crm",
-    title: "Otomasi Lead WhatsApp ke CRM",
-    category: "Otomasi n8n",
-    year: "2026",
-    summary: "Workflow yang menangkap lead dari iklan, mencatat ke CRM, dan menjadwalkan follow-up.",
-    challenge:
-      "Lead dari iklan masuk ke WhatsApp pribadi dan sering lupa ditindaklanjuti.",
-    solution:
-      "Workflow n8n membaca pesan masuk, menyimpan data ke CRM dan spreadsheet, memberi notifikasi ke tim, lalu mengirim pengingat follow-up bertahap.",
-    result:
-      "Semua lead tercatat rapi dan follow-up berjalan sesuai jadwal tanpa diingat manual.",
-    tags: ["n8n", "Webhook", "Google Sheets"],
-  },
-  {
-    slug: "company-profile-manufaktur",
-    title: "Website Company Profile Manufaktur",
+    slug: "lancarwijaya-pool",
+    title: "Lancarwijaya Pool",
+    client: "PT Lancarwijaya Pool Indonesia",
     category: "Website",
-    year: "2024",
-    summary: "Website profil perusahaan dengan katalog produk dan permintaan penawaran.",
+    segment: "Klien Bisnis",
+    year: "2026",
+    summary:
+      "Website profil dan landing page kontraktor kolam renang Surabaya–Sidoarjo dengan galeri proyek, FAQ, dan konsultasi langsung ke WhatsApp.",
     challenge:
-      "Perusahaan hanya punya brosur PDF. Calon pembeli sulit menilai kapasitas produksi.",
+      "Calon pemilik kolam butuh bukti kerja, informasi layanan, dan area layanan yang jelas sebelum menghubungi kontraktor.",
     solution:
-      "Website profil dengan halaman kapasitas produksi, katalog produk, sertifikasi, dan form permintaan penawaran yang langsung masuk ke WhatsApp sales.",
+      "Situs statis HTML/CSS/JS dengan delapan bagian utama: profil, enam layanan, galeri proyek berlightbox, alur pengerjaan delapan tahap, area layanan, FAQ, dan formulir konsultasi yang meneruskan pesan ke WhatsApp.",
     result:
-      "Calon pembeli dapat menilai perusahaan sebelum menghubungi, sehingga percakapan sales lebih terarah.",
-    tags: ["Next.js", "SEO", "WhatsApp"],
+      "Website tayang di lancarjayapool.web.id dengan dokumentasi proyek asli, metadata SEO lengkap, dan jalur konsultasi langsung tanpa perantara.",
+    features: [
+      "Landing page responsif dengan delapan bagian utama",
+      "Galeri proyek dengan lightbox dan foto dokumentasi asli",
+      "Form konsultasi otomatis ke WhatsApp",
+      "SEO: canonical, Open Graph, Twitter Card",
+      "FAQ accordion dan alur kerja delapan tahap",
+      "Domain kustom lancarjayapool.web.id",
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "SEO"],
+    repoUrl: "https://github.com/Gading20/lancarwijayapool",
+    demoUrl: "http://lancarjayapool.web.id/",
+    image: "/portofolio/lancarwijaya-pool.webp",
+    imageAlt: "Kolam renang rumah pribadi hasil dokumentasi proyek Lancarwijaya Pool",
+    gallery: [
+      {
+        src: "/portofolio/lancarwijaya-pool-2.webp",
+        alt: "Kolam renang taman dengan pepohonan di sekelilingnya",
+      },
+      {
+        src: "/portofolio/lancarwijaya-pool-3.webp",
+        alt: "Kolam renang rumah pribadi dengan deck kayu dan tepian batu alam",
+      },
+    ],
+    accent: ["#0ea5e9", "#075985"],
+    mono: "LP",
   },
   {
-    slug: "rebranding-koperasi-digital",
-    title: "Rebranding Koperasi Digital",
-    category: "Brand & Design",
-    year: "2024",
-    summary: "Identitas visual baru dan panduan brand untuk koperasi yang bertransformasi digital.",
+    slug: "sistem-akademik",
+    title: "Sistem Akademik SMK Nurul Ulum",
+    client: "SMK Nurul Ulum",
+    category: "Web App",
+    segment: "Klien Sekolah",
+    year: "2026",
+    summary:
+      "Sistem informasi akademik terpadu: data master, delapan role pengguna, bank soal, ujian aman, penilaian, dan rapor.",
     challenge:
-      "Identitas lama terasa kuno dan tidak mewakili layanan digital yang baru diluncurkan.",
+      "Proses akademik, ujian, dan rapor masih tersebar sehingga sekolah butuh satu sistem terpusat dengan hak akses berlapis.",
     solution:
-      "Logo baru, palet warna, tipografi, panduan brand, dan template materi promosi yang bisa dipakai tim internal.",
+      "Aplikasi Laravel 13 + MySQL 8 + Blade/Tailwind dengan delapan role dan Policy/Gate, bank soal tujuh tipe, ujian aman (timer server-side, token, randomisasi, autosave, log IP & user agent), leger/ranking/rapor, serta ekspor PDF/Excel/CSV.",
     result:
-      "Materi promosi konsisten dan layanan digital lebih mudah dikenali anggota.",
-    tags: ["Figma", "Brand Guideline", "Design System"],
+      "Data akademik dan ujian terpusat; guru, wali kelas, dan kepala sekolah mengakses data sesuai peran; laporan tersedia tanpa rekap manual.",
+    features: [
+      "Delapan role pengguna dengan authorization Policy/Gate",
+      "Bank soal dan ujian: quiz, pre/post test, PTS, PAS, praktik",
+      "Ujian aman: timer server-side, token, randomisasi, autosave",
+      "Penilaian, leger, ranking, rapor, dan remedial",
+      "Rekap kehadiran, nilai, dan jurnal guru",
+      "Ekspor laporan PDF, Excel, dan CSV",
+    ],
+    tags: ["Laravel 13", "PHP 8.3", "MySQL 8", "Blade", "Tailwind"],
+    repoUrl: "https://github.com/Gading20/sistem-akademik",
+    logo: "/portofolio/smk-nurul-ulum.webp",
+    coverStats: ["8 role", "40 tabel", "Bank soal"],
+    accent: ["#16a34a", "#064e3b"],
+    mono: "SA",
+  },
+  {
+    slug: "jahitln",
+    title: "Jahitln",
+    client: "Jasa jahit dan penjahit lokal",
+    category: "Aplikasi Mobile",
+    segment: "Klien Bisnis",
+    year: "2026",
+    summary:
+      "Aplikasi jasa jahit: pesan dari penjahit terdekat, analisis desain pakaian dengan AI, tracking pesanan, dan jadwal fitting.",
+    challenge:
+      "Pelanggan kesulitan menemukan penjahit, memperkirakan waktu pengerjaan, dan memantau status pesanan.",
+    solution:
+      "Aplikasi Flutter (GetX) dengan backend Flask/MySQL: katalog penjahit, pemesanan dan customize, tracking pesanan dengan nomor antrian, notifikasi, favorit, serta analisis foto desain dengan Gemini AI untuk estimasi kompleksitas dan hari pengerjaan.",
+    result:
+      "Alur pesan jahit dari pencarian penjahit sampai tracking ada dalam satu aplikasi; estimasi pengerjaan dibantu analisis AI.",
+    features: [
+      "Flutter + GetX untuk Android dan iOS",
+      "Backend Flask, JWT, MySQL, dan rate limiter",
+      "Analisis desain pakaian dengan Gemini AI",
+      "Estimasi kompleksitas dan durasi pengerjaan",
+      "Tracking pesanan dan nomor antrian",
+      "Favorit, notifikasi, profil, dan verifikasi email",
+    ],
+    tags: ["Flutter", "Dart", "Flask", "MySQL", "Gemini AI"],
+    repoUrl: "https://github.com/Gading20/Jahitln",
+    image: "/portofolio/jahitln.webp",
+    imageAlt: "Contoh gambar desain pakaian yang dianalisis fitur AI Jahitln",
+    logo: "/portofolio/jahitln-logo.webp",
+    accent: ["#1d4ed8", "#0f172a"],
+    mono: "JL",
+  },
+  {
+    slug: "modul-ajar-digital",
+    title: "Modul Ajar Digital",
+    client: "Guru dan sekolah",
+    category: "Web App",
+    segment: "Klien Pendidikan",
+    year: "2026",
+    summary:
+      "Platform pembuatan dan pengelolaan modul ajar Kurikulum Merdeka dengan bantuan AI, dilengkapi editor ATP dan preview siap cetak.",
+    challenge:
+      "Guru butuh waktu lama menyusun modul ajar dan ATP yang lengkap serta sesuai format Kurikulum Merdeka.",
+    solution:
+      "Web app React 19 + Vite + Tailwind dengan backend Express + MySQL. Endpoint AI menghasilkan modul dan ATP (OpenAI-compatible atau Gemini), ditambah autentikasi JWT, Google OAuth, editor rich text, preview modul, dan rate limiting.",
+    result:
+      "Guru dapat membuat, menyimpan, menduplikasi, dan meninjau modul ajar serta ATP dari satu dashboard dengan bantuan AI.",
+    features: [
+      "Generate modul ajar dan ATP dengan AI",
+      "Dua panggilan AI paralel untuk meta dan kegiatan",
+      "Editor rich text, preview modul, dan editor ATP",
+      "Autentikasi JWT, bcrypt, dan Google OAuth",
+      "Rate limiting serta sanitasi HTML",
+      "Monorepo: React 19, Express, MySQL",
+    ],
+    tags: ["React 19", "Vite", "Tailwind", "Express", "MySQL", "Gemini AI"],
+    repoUrl: "https://github.com/Gading20/Modul-Ajar-Guru",
+    image: "/portofolio/modul-ajar-guru.webp",
+    imageAlt: "Ilustrasi antarmuka Modul Ajar Digital",
+    accent: ["#6366f1", "#312e81"],
+    mono: "MA",
+  },
+  {
+    slug: "website-sekolah-smk",
+    title: "Website SMK Nurul Ulum",
+    client: "SMK Nurul Ulum Lebaksiu",
+    category: "Website",
+    segment: "Klien Sekolah",
+    year: "2026",
+    summary:
+      "Website sekolah multi-halaman dengan profil, galeri, lima program keahlian, dan panel admin untuk mengelola konten.",
+    challenge:
+      "Informasi sekolah, galeri kegiatan, dan program keahlian perlu tersaji rapi dan mudah diperbarui tanpa menyentuh kode.",
+    solution:
+      "Frontend HTML/CSS/JS multi-halaman (beranda, galeri, lima halaman program) dengan backend Express/MySQL, panel admin, autentikasi JWT, upload gambar, konten dinamis, pengumuman, dan audit log.",
+    result:
+      "Sekolah punya situs resmi dengan lima halaman jurusan, galeri terkelola, dan pengumuman yang bisa diubah dari panel admin.",
+    features: [
+      "Multi-halaman: beranda, galeri, lima program keahlian",
+      "Panel admin untuk galeri, program, pengumuman, konten",
+      "Backend Express + MySQL dengan autentikasi JWT",
+      "Upload gambar dengan validasi magic-byte",
+      "Rate limit, Helmet CSP, dan audit log",
+      "Ekspor/impor data JSON dan backup",
+    ],
+    tags: ["HTML", "CSS", "JavaScript", "Express", "MySQL", "JWT"],
+    repoUrl: "https://github.com/Gading20/Web-sekolah",
+    logo: "/portofolio/smk-nurul-ulum.webp",
+    coverStats: ["5 jurusan", "Galeri", "Panel admin"],
+    accent: ["#0f766e", "#134e4a"],
+    mono: "WS",
+  },
+  {
+    slug: "absensi-siswa",
+    title: "Absensi Siswa",
+    client: "SMK Nurul Ulum",
+    category: "Web App",
+    segment: "Proyek Mahasiswa",
+    year: "2026",
+    summary:
+      "Aplikasi absensi siswa berbasis web untuk admin, wali kelas, kepala sekolah, dan siswa dengan laporan PDF dan Excel.",
+    challenge:
+      "Pencatatan kehadiran, pelanggaran, dan konseling siswa tersebar serta sulit direkap untuk semua peran.",
+    solution:
+      "Aplikasi PHP + MySQL dengan autentikasi terpusat multi-role, pencatatan absensi, pelanggaran, dan konseling, dashboard per peran, persetujuan pengajuan, serta ekspor laporan PDF/Excel memakai Dompdf dan PhpSpreadsheet.",
+    result:
+      "Admin, wali kelas, kepala sekolah, dan siswa punya akses data masing-masing; rekap absensi, pelanggaran, dan konseling bisa diunduh.",
+    features: [
+      "Empat role: admin, wali kelas, kepala sekolah, siswa",
+      "Pencatatan absensi, pelanggaran, dan konseling",
+      "Dashboard dan statistik per kelas",
+      "Ekspor laporan PDF dan Excel",
+      "Autentikasi terpusat dengan role",
+      "Riwayat kehadiran siswa",
+    ],
+    tags: ["PHP", "MySQL", "Tailwind", "Dompdf", "PhpSpreadsheet"],
+    repoUrl: "https://github.com/Gading20/absensi_siswa",
+    logo: "/portofolio/adigitech.webp",
+    coverStats: ["4 role", "PDF & Excel", "BK"],
+    accent: ["#2563eb", "#172554"],
+    mono: "AS",
+  },
+  {
+    slug: "arnes-travel",
+    title: "Arnes Travel",
+    client: "Arnes Travel Bandung",
+    category: "Aplikasi Mobile",
+    segment: "Klien Bisnis",
+    year: "2024",
+    summary:
+      "Aplikasi booking travel shuttle Bandung: login OTP, cek tiket, kode booking, dan data penumpang dalam satu aplikasi.",
+    challenge:
+      "Proses pemesanan tiket travel masih manual dan penumpang butuh bukti booking yang mudah dicek.",
+    solution:
+      "Aplikasi Flutter + GetX dengan koneksi MySQL (mysql1), alur splash–login–OTP–home, pilihan asal dan tujuan, kode booking, tampilan kursi, serta barcode tiket.",
+    result:
+      "Pemesanan travel bisa dilakukan dari aplikasi; penumpang melihat asal, tujuan, kursi, dan kode booking untuk verifikasi di loket.",
+    features: [
+      "Flutter + GetX",
+      "Login dan verifikasi OTP",
+      "Pilih rute asal dan tujuan",
+      "Kode booking dan nomor kursi",
+      "Tiket dengan barcode",
+      "Data penumpang dan riwayat perjalanan",
+    ],
+    tags: ["Flutter", "Dart", "GetX", "MySQL"],
+    repoUrl: "https://github.com/Gading20/arnes-flutter",
+    image: "/portofolio/arnes-travel.webp",
+    imageAlt: "Armada Arnes Travel dengan branding Arnes Shuttle",
+    accent: ["#f97316", "#7c2d12"],
+    mono: "AT",
   },
 ];
 

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import PageHero from "../../components/page-hero";
-import { defaultWaMessage, process, site, waLink } from "../../lib/site";
+import { defaultWaMessage, processSteps, site, waLink } from "../../lib/site";
 
 export const metadata: Metadata = {
   title: "Tentang",
@@ -68,7 +68,7 @@ export default function AboutPage() {
         <div className="section-label">Cara kami bekerja</div>
         <h2 className="block-title">Empat tahap, tanpa kejutan.</h2>
         <div className="steps">
-          {process.map((item) => (
+          {processSteps.map((item) => (
             <article className="step" key={item.step}>
               <span className="step-num">{item.step}</span>
               <h3>{item.title}</h3>

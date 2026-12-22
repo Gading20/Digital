@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { articles } from "../lib/articles";
-import { faq, process, projects, services, site, testimonials } from "../lib/site";
+import ProjectCard from "../components/project-card";
+import { faq, processSteps, projects, services, site, testimonials } from "../lib/site";
 
 export default function Home() {
   return (
@@ -72,7 +73,7 @@ export default function Home() {
           </p>
         </div>
         <div className="steps">
-          {process.map((item) => (
+          {processSteps.map((item) => (
             <article className="step" key={item.step}>
               <span className="step-num">{item.step}</span>
               <h3>{item.title}</h3>
@@ -85,22 +86,14 @@ export default function Home() {
       <section id="portofolio">
         <div className="section-label">03 — Portofolio</div>
         <div className="section-heading">
-          <h2>Contoh pekerjaan yang pernah kami rancang.</h2>
+          <h2>Karya nyata untuk bisnis, sekolah, dan kampus.</h2>
           <p className="section-intro">
-            Masalah bisnis dipetakan dulu, lalu solusi digital dibangun dan diuji bersama tim Anda.
+            Tujuh proyek pilihan: website, web app, dan aplikasi mobile, lengkap dengan tautan GitHub.
           </p>
         </div>
-        <div className="project-grid">
+        <div className="portfolio-grid portfolio-grid-three">
           {projects.slice(0, 3).map((project) => (
-            <Link className="project-card" href={`/portofolio/${project.slug}`} key={project.slug}>
-              <div className="project-top">
-                <span>{project.category}</span>
-                <span>{project.year}</span>
-              </div>
-              <h3>{project.title}</h3>
-              <p>{project.summary}</p>
-              <span className="card-more">Baca studi kasus ↗</span>
-            </Link>
+            <ProjectCard key={project.slug} project={project} />
           ))}
         </div>
         <div className="center-action">
