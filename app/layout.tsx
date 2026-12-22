@@ -35,12 +35,22 @@ export const metadata: Metadata = {
     siteName: site.name,
     title: `${site.name} — Solusi Digital untuk Bisnis`,
     description,
-    images: [{ url: logo.src.replace(/^\/Digital/, ""), width: 1254, height: 1254, alt: site.name }],
+    images: [{ url: logo.src.replace(/^\/Digital/, ""), width: 512, height: 512, alt: site.name }],
+  },
+  twitter: {
+    card: "summary",
+    title: `${site.name} — Solusi Digital untuk Bisnis`,
+    description,
+    images: [logo.src.replace(/^\/Digital/, "")],
   },
   alternates: { canonical: "/" },
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1 };
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#07080b",
+};
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   const jsonLd = {
@@ -65,10 +75,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="id">
       <body suppressHydrationWarning className={`${manrope.variable} ${dmMono.variable}`}>
+        <a className="skip-link" href="#konten">
+          Lewati ke konten
+        </a>
         <GridCanvas />
         <div className="wrap">
           <SiteHeader />
-          {children}
+          <div id="konten" tabIndex={-1}>
+            {children}
+          </div>
           <SiteFooter />
         </div>
         <WhatsAppFloat />

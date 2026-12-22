@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import logo from "../app/logo.jpeg";
 import { defaultWaMessage, navLinks, waLink } from "../lib/site";
+import NavLink from "./nav-links";
 
 export default function SiteHeader() {
   return (
@@ -12,9 +13,7 @@ export default function SiteHeader() {
         </Link>
         <div className="nav-links">
           {navLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
+            <NavLink key={link.href} href={link.href} label={link.label} />
           ))}
         </div>
         <a
@@ -29,9 +28,7 @@ export default function SiteHeader() {
           <summary>Menu</summary>
           <div className="nav-mobile-panel">
             {navLinks.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
+              <NavLink key={link.href} href={link.href} label={link.label} />
             ))}
             <a href={waLink(defaultWaMessage)} target="_blank" rel="noopener noreferrer">
               WhatsApp ↗

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import PageHero from "../../../components/page-hero";
+import ReadingProgress from "../../../components/reading-progress";
 import { articles, getArticle } from "../../../lib/articles";
 import { SITE_URL, waLink } from "../../../lib/site";
 
@@ -49,6 +50,7 @@ export default async function ArticlePage({ params }: Params) {
 
   return (
     <main>
+      <ReadingProgress />
       <PageHero
         label={`${article.category} — ${dateFormat.format(new Date(article.date))} · ${article.readTime}`}
         title={article.title}
